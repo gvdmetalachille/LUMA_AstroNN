@@ -1,0 +1,59 @@
+[tool.poetry]
+name = "luma"
+version = "1.0.0b3"
+description = "LUMA CNN pipeline for astronomical image classification"
+authors = ["Giovanni Vincenzo Donatiello"]
+readme = "README.md"
+packages = [{ include = "luma" }]
+
+[tool.poetry.dependencies]
+python = ">=3.12,<3.15"
+numpy = "*"
+matplotlib = "*"
+astropy = "*"
+scikit-learn = "*"
+torch = "*"
+torchvision = "*"
+torchsummary = "*"
+opencv-python = "*"
+scipy = "*"
+pandas = "*"
+click = "^8.1.7"
+rich-click = "^1.8.9"
+xgboost = "^3.3.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
+ruff = "^0.5"
+pytest-cov = "^7.1.0"
+
+[tool.poetry.scripts]
+luma = "main:cli"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.coverage.run]
+branch = false
+source = ["luma", "cli", "version.py", "luma_gui.py", "luma_pipeline.py"]
+omit = [
+    "tests/*",
+    "main.py",
+    "*/__pycache__/*",
+    "*/.venv/*",
+    "cli/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
+
+[tool.coverage.html]
+directory = "htmlcov"

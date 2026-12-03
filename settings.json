@@ -1,0 +1,46 @@
+{
+  "decorator_debug": false,
+  "DO_STAT_ANALYSIS": 1,
+  "model_path": "NN_training_2026.pth",
+  "train_folder": "EARLY-2026",
+  "test_mode": "kids",
+  "kids_folder": "KiDSlens-large",
+  "two_class_folder": "EARLY-2026",
+
+  "train_params": {
+    "epochs": 80,
+    "lr": 0.0007,
+    "patience": 7
+  },
+
+  "preprocessing": {
+    "training": {
+      "mode": "fits_default",
+      "percentile": 99,
+      "gamma": 0.5,
+      "blur_kernelsize": 2,
+      "blur_method": "median"
+    },
+
+    "kids": {
+      "mode": "percentile",
+      "percentile": 100,
+      "clahe_clip": 1.5,
+      "clahe_tile": [4, 4],
+      "clahe_blur": 3,
+      "clahe_use_log": true
+    },
+
+    "two_class": {
+      "mode": "fits_default",
+      "percentile": 99,
+      "gamma": 0.5,
+      "blur_kernelsize": 2,
+      "blur_method": "median"
+    },
+
+    "internal_eval": {
+      "mode": "same_as_training"
+    }
+  }
+}

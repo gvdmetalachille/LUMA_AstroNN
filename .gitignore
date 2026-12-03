@@ -1,0 +1,27 @@
+# Python & Poetry
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Astronomical Data & Checkpoints
+*.fits
+*.fit
+*.pth
+*.pt
+EARLY-2026/
+KiDSlens-large/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
